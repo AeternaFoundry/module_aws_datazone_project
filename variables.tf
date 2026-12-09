@@ -9,6 +9,9 @@ Optional:
     - glossary_terms
     - region
     - skip_deletion_check
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -18,6 +21,10 @@ EOT
     glossary_terms      = optional(list(string))
     region              = optional(string)
     skip_deletion_check = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

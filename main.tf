@@ -7,5 +7,13 @@ resource "aws_datazone_project" "datazone_projects" {
   glossary_terms      = each.value.glossary_terms
   region              = each.value.region
   skip_deletion_check = each.value.skip_deletion_check
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
